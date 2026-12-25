@@ -34,7 +34,7 @@ interface Chapter {
                 <a href="/assets/Utkarsh_Dwivedi_Resume.pdf" target="_blank">Resume (PDF)</a>
                 <a href="https://github.com/UtkarshD18" target="_blank" rel="noopener">GitHub</a>
               </div>
-              <p class="aside">This is the Lake Palace in Udaipur, where I went to school. I captained the city’s table tennis team to first place at the state championship. We beat Jaipur, where I later went to college. Scroll, and the palace’s blocks become my projects.</p>
+              <p class="aside">This is the Lake Palace in Udaipur, where I went to school. As captain, I led the city’s table tennis team to the state title by beating Jaipur. Then I moved to Jaipur for college. Scroll to turn the palace into my projects.</p>
             </div>
           </div>
         </section>
