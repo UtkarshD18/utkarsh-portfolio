@@ -1,12 +1,11 @@
 import { Component, signal, OnDestroy, afterNextRender } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { AmbientBackdropComponent } from './components/ambient-backdrop/ambient-backdrop.component';
 import Lenis from 'lenis';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, AmbientBackdropComponent],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -22,9 +21,10 @@ export class App implements OnDestroy {
   }
 
   private initLenis(): void {
-    if (typeof window !== 'undefined') {
+    // Native scrolling for readers who ask for less motion.
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: no-preference)').matches) {
       this.lenis = new Lenis({
-        duration: 1.2,
+        duration: 1,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         orientation: 'vertical',
         gestureOrientation: 'vertical',

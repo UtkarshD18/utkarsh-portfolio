@@ -15,65 +15,35 @@ import { FooterComponent } from '../../components/footer/footer.component';
       <main class="contact-stage">
         <div class="content-container">
           <div class="contact-grid">
-            <!-- Left Info Column -->
             <div class="contact-info">
-              <span class="page-kicker">[ 01 · GET IN TOUCH ]</span>
-              <h1 class="page-title">Let's Connect &amp; Build.</h1>
-              <p class="page-desc">
-                Looking for a passionate software engineer for full-time backend/systems roles, web engineering, or distributed platforms? Reach out directly via email or LinkedIn.
-              </p>
-
-              <!-- Live Location Card -->
-              <div class="timezone-card liquid-glass">
-                <div class="tz-header">
-                  <span class="tz-dot"></span>
-                  <span class="tz-title">TIME ZONE</span>
-                </div>
-                <div class="tz-time">India Standard Time · UTC+5:30</div>
-                <div class="tz-status">Use the form below for opportunities and project inquiries.</div>
-              </div>
-
-              <!-- Direct Contact Channels with Real Links from Resume -->
-              <div class="channels-list">
-                <div class="channel-item">
-                  <span class="channel-label">DIRECT EMAIL</span>
-                  <a href="mailto:utkarshdwivedi.182@gmail.com" class="channel-val">utkarshdwivedi.182&#64;gmail.com ↗</a>
-                </div>
-                <div class="channel-item">
-                  <span class="channel-label">LINKEDIN PROFILE</span>
-                  <a href="https://www.linkedin.com/in/utkarsh-dwivedi-01489524b/" target="_blank" class="channel-val">linkedin.com/in/utkarsh-dwivedi-01489524b ↗</a>
-                </div>
-                <div class="channel-item">
-                  <span class="channel-label">GITHUB REPOSITORIES</span>
-                  <a href="https://github.com/UtkarshD18" target="_blank" class="channel-val">github.com/UtkarshD18 ↗</a>
-                </div>
-                <div class="channel-item">
-                  <span class="channel-label">LEETCODE PROFILE</span>
-                  <a href="https://leetcode.com/u/UtkarshD18/" target="_blank" class="channel-val">leetcode.com/u/UtkarshD18 ↗</a>
-                </div>
-              </div>
+              <h1>Write to me</h1>
+              <p>If you have a project, a role or a question, use the form or email me. I work with Zoho, web apps, backend services and AI systems.</p>
+              <dl>
+                <div><dt>Email</dt><dd><a href="mailto:utkarshdwivedi.182@gmail.com">utkarshdwivedi.182&#64;gmail.com</a></dd></div>
+                <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/utkarsh-dwivedi-01489524b/" target="_blank" rel="noopener">utkarsh-dwivedi-01489524b</a></dd></div>
+                <div><dt>GitHub</dt><dd><a href="https://github.com/UtkarshD18" target="_blank" rel="noopener">UtkarshD18</a></dd></div>
+                <div><dt>LeetCode</dt><dd><a href="https://leetcode.com/u/UtkarshD18/" target="_blank" rel="noopener">UtkarshD18</a></dd></div>
+                <div><dt>Time zone</dt><dd>India, UTC+5:30</dd></div>
+              </dl>
             </div>
 
-            <!-- Right Form Column -->
-            <div class="form-container liquid-glass">
+            <div class="form-container">
               @if (isSubmitted()) {
                 <div class="success-message">
-                  <div class="success-icon">✓</div>
-                  <h3>Submission Accepted</h3>
-                  <p>Thank you, {{ formData.name }}. The email service accepted your message. Your reply address is {{ formData.email }}.</p>
-                  <button class="reset-btn liquid-glass" (click)="resetForm()">Send Another Message</button>
+                  <h2>Message sent</h2>
+                  <p>Thanks, {{ formData.name }}. I’ll reply to {{ formData.email }}.</p>
+                  <button class="button" (click)="resetForm()">Send another message</button>
                 </div>
               } @else {
                 <form #contactForm="ngForm" (ngSubmit)="contactForm.valid && submitMessage()" class="contact-form">
-                  <h3 class="form-title">Send a Message</h3>
-                  <p class="delivery-note">Messages are processed by FormSubmit and addressed to utkarshdwivedi.182&#64;gmail.com.</p>
+                  <p class="delivery-note">FormSubmit delivers this form to my inbox.</p>
                   <div class="honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" [(ngModel)]="website" tabindex="-1" autocomplete="off" /></div>
                   @if (submissionError()) {
-                    <div class="form-error" role="alert"><p>{{ submissionError() }}</p><a [href]="emailFallback()">Open your email app instead ↗</a></div>
+                    <div class="form-error" role="alert"><p>{{ submissionError() }}</p><a [href]="emailFallback()">Open your email app instead</a></div>
                   }
 
                   <div class="form-group">
-                    <label for="name">Your Name</label>
+                    <label for="name">Your name</label>
                     <input
                       type="text"
                       id="name"
@@ -81,13 +51,12 @@ import { FooterComponent } from '../../components/footer/footer.component';
                       name="name"
                       maxlength="100"
                       autocomplete="name"
-                      placeholder="e.g. Alex Morgan"
                       required
                     />
                   </div>
 
                   <div class="form-group">
-                    <label for="email">Email Address</label>
+                    <label for="email">Your email</label>
                     <input
                       type="email"
                       id="email"
@@ -96,23 +65,23 @@ import { FooterComponent } from '../../components/footer/footer.component';
                       maxlength="254"
                       autocomplete="email"
                       email
-                      placeholder="e.g. alex@company.com"
                       required
                     />
                   </div>
 
                   <div class="form-group">
-                    <label for="projectType">Inquiry Type</label>
+                    <label for="projectType">What is it about?</label>
                     <select id="projectType" [(ngModel)]="formData.projectType" name="projectType">
-                      <option value="fulltime">Full-Time Software Engineering Role</option>
-                      <option value="internship">Engineering Internship</option>
-                      <option value="project">Project Collaboration / Consulting</option>
-                      <option value="general">General Inquiry</option>
+                      <option value="project">A project</option>
+                      <option value="zoho">Zoho work</option>
+                      <option value="fulltime">A full-time role</option>
+                      <option value="internship">An internship</option>
+                      <option value="general">Something else</option>
                     </select>
                   </div>
 
                   <div class="form-group">
-                    <label for="message">Message Details</label>
+                    <label for="message">Message</label>
                     <textarea
                       id="message"
                       [(ngModel)]="formData.message"
@@ -120,17 +89,16 @@ import { FooterComponent } from '../../components/footer/footer.component';
                       minlength="10"
                       maxlength="6000"
                       rows="5"
-                      placeholder="Share your opportunity, role requirements, or question..."
                       required
                     ></textarea>
                   </div>
 
                   <button
                     type="submit"
-                    class="submit-btn"
+                    class="button"
                     [disabled]="isSubmitting() || contactForm.invalid"
                   >
-                    <span>{{ isSubmitting() ? 'Sending Message…' : 'Send Message →' }}</span>
+                    <span>{{ isSubmitting() ? 'Sending…' : 'Send message' }}</span>
                   </button>
                 </form>
               }
@@ -143,257 +111,30 @@ import { FooterComponent } from '../../components/footer/footer.component';
     </div>
   `,
   styles: [`
-    .delivery-note { color: var(--text-secondary); font-size: .8rem; overflow-wrap: anywhere; }
+    .page-viewport { --ground: var(--turmeric); background: var(--ground); }
+    main { padding: clamp(2.5rem, 6vw, 6rem) var(--gutter) clamp(4rem, 8vw, 8rem); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(3rem, 7vw, 8rem); align-items: start; }
+    .contact-info { min-width: 0; }
+    h1 { font-size: clamp(3.8rem, 10vw, 11rem); line-height: .82; margin-bottom: 2rem; }
+    .contact-info > p { font-size: 1.35rem; line-height: 1.42; max-width: 32rem; margin-bottom: 2.2rem; }
+    dl > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); padding: .7rem 0 .55rem; border-top: var(--rule); }
+    dt { font-weight: 700; }
+    dd { overflow-wrap: anywhere; }
+
+    .form-container { background: var(--white); border: var(--rule); padding: clamp(1.4rem, 3vw, 3rem); min-width: 0; }
+    .contact-form, .success-message { display: grid; gap: 1.4rem; justify-items: start; }
+    .success-message h2 { font-size: 3rem; }
+    .form-group { display: grid; gap: .35rem; width: 100%; }
+    label { font-weight: 700; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: .7rem .8rem .6rem; background: var(--white); border: var(--rule); border-radius: 0; }
+    .form-group textarea { resize: vertical; }
+    .form-group :is(input, select, textarea):focus { outline: 3px solid var(--sky); outline-offset: 0; }
+    .form-error { width: 100%; padding: 1rem; border: 2px solid var(--red); }
     .honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .form-error { padding: 1rem; border: 1px solid var(--accent-forest); border-radius: 8px; color: var(--text-primary); }
-    .form-error a { color: inherit; display: inline-block; margin-top: .5rem; text-decoration: underline; }
 
-    .page-viewport {
-      min-height: 100vh;
-      background: transparent;
-      color: var(--text-primary);
-    }
-    .contact-stage {
-      padding: 6rem 0 8rem;
-    }
-    .content-container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 2rem;
-      width: 100%;
-      box-sizing: border-box;
-    }
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 1.2fr;
-      gap: 4rem;
-      align-items: flex-start;
-      width: 100%;
-      box-sizing: border-box;
-    }
-    .contact-info, .form-container {
-      width: 100%;
-      min-width: 0;
-      box-sizing: border-box;
-    }
-    .page-kicker {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(0.65rem, 2.5vw, 0.75rem);
-      color: var(--text-primary);
-      letter-spacing: 0.12em;
-      margin-bottom: 0.6rem;
-      display: inline-block;
-      white-space: nowrap;
-    }
-    .page-title {
-      font-size: 3.2rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--text-primary);
-      margin-bottom: 1.2rem;
-      line-height: 1.15;
-    }
-    .page-desc {
-      font-size: 1.05rem;
-      color: var(--text-secondary);
-      line-height: 1.75;
-      margin-bottom: 2.5rem;
-    }
-
-    /* Timezone Card */
-    .timezone-card {
-      padding: 1.8rem;
-      border-radius: 12px;
-      margin-bottom: 2.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      width: 100%;
-      box-sizing: border-box;
-    }
-    .tz-header {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-    .tz-dot {
-      width: 6px;
-      height: 6px;
-      background: var(--accent-forest);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--accent-forest);
-    }
-    .tz-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--text-primary);
-      letter-spacing: 0.1em;
-    }
-    .tz-time {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-    .tz-status {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-    }
-
-    /* Direct Channels */
-    .channels-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-    }
-    .channel-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-    .channel-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
-      color: var(--text-secondary);
-      letter-spacing: 0.12em;
-    }
-    .channel-val {
-      color: var(--text-primary);
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: color 0.2s ease;
-      word-break: break-all;
-    }
-    .channel-val:hover {
-      color: var(--text-primary);
-    }
-
-    /* Right Form Container */
-    .form-container {
-      padding: 3rem;
-      border-radius: 18px;
-    }
-    .form-title {
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 2rem;
-    }
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-    .form-group label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      letter-spacing: 0.1em;
-    }
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      background: rgba(24, 62, 51, 0.03);
-      border: 1px solid rgba(24, 62, 51, 0.1);
-      border-radius: 8px;
-      padding: 0.85rem 1rem;
-      color: var(--text-primary);
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      font-size: 0.95rem;
-      outline: none;
-      transition: all 0.2s ease;
-      width: 100%;
-      box-sizing: border-box;
-    }
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--accent-forest);
-      background: rgba(24, 62, 51, 0.06);
-      box-shadow: 0 0 15px rgba(24, 62, 51, 0.044);
-    }
-    .form-group select option {
-      background: var(--bg-base);
-      color: var(--text-primary);
-    }
-    .submit-btn {
-      background: var(--accent-forest);
-      color: var(--palette-ivory);
-      border: none;
-      padding: 0.9rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 0.5rem;
-      transition: all 0.2s ease;
-      width: 100%;
-    }
-    .submit-btn:hover:not(:disabled) {
-      background: var(--accent-forest);
-      transform: translateY(-2px);
-    }
-    .submit-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    /* Success Screen */
-    .success-message {
-      text-align: center;
-      padding: 3rem 1rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1rem;
-    }
-    .success-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: rgba(24, 62, 51, 0.15);
-      color: var(--text-primary);
-      font-size: 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(24, 62, 51, 0.3);
-    }
-    .success-message h3 {
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-    .success-message p {
-      color: var(--text-secondary);
-      max-width: 420px;
-      line-height: 1.65;
-    }
-    .reset-btn {
-      margin-top: 1rem;
-      padding: 0.6rem 1.4rem;
-      border-radius: 999px;
-      color: var(--text-primary);
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    @media (max-width: 1024px) {
-      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
-    }
-
-    @media (max-width: 768px) {
-      .contact-stage { padding: 3.5rem 0 6rem; width: 100%; overflow-x: hidden; }
-      .content-container { padding: 0 1.2rem; }
-      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-      .page-title { font-size: 2.2rem; line-height: 1.2; }
-      .form-container { padding: 1.6rem 1.2rem; }
-      .timezone-card { padding: 1.2rem; }
+    @media (max-width: 899px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 480px) {
+      .contact-info dl > div { grid-template-columns: 1fr; }
     }
   `]
 })
@@ -401,7 +142,7 @@ export class ContactComponent {
   formData = {
     name: '',
     email: '',
-    projectType: 'fulltime',
+    projectType: 'project',
     message: ''
   };
 
@@ -434,7 +175,7 @@ export class ContactComponent {
       const result = await response.json();
       const serviceMessage = String(result.message ?? '');
       if (/activat|confirm.*email/i.test(serviceMessage)) {
-        this.submissionError.set('Check your inbox for the FormSubmit activation link to enable email delivery. After activating, try sending your message again.');
+        this.submissionError.set('This form is waiting for activation, so your message was not sent. Please email me directly with the link below.');
         return;
       }
       if (!response.ok || !(result.success === true || result.success === 'true')) {
@@ -459,7 +200,7 @@ export class ContactComponent {
     this.formData = {
       name: '',
       email: '',
-      projectType: 'fulltime',
+      projectType: 'project',
       message: ''
     };
     this.isSubmitted.set(false);
