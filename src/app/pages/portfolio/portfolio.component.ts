@@ -58,7 +58,7 @@ interface Chapter {
             <dl>
               <div>
                 <dt>Now</dt>
-                <dd>Zoho developer at Dotsquares, Jaipur, since September 2026. I automate business processes for clients in tax and e‑commerce services.</dd>
+                <dd>Zoho developer at Dotsquares, Jaipur, since September 2026. I automate business processes for any industry that Zoho can serve. My projects so far include tax and e‑commerce.</dd>
               </div>
               <div>
                 <dt>Zoho</dt>
