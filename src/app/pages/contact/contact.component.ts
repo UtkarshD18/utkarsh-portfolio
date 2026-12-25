@@ -35,7 +35,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
                   <button class="button" (click)="resetForm()">Send another message</button>
                 </div>
               } @else {
-                <form #contactForm="ngForm" (ngSubmit)="contactForm.valid && submitMessage()" class="contact-form">
+                <form (ngSubmit)="submitMessage()" class="contact-form">
                   <p class="delivery-note">FormSubmit delivers this form to my inbox.</p>
                   <div class="honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" [(ngModel)]="website" tabindex="-1" autocomplete="off" /></div>
                   @if (submissionError()) {
@@ -81,7 +81,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
                   </div>
 
                   <div class="form-group">
-                    <label for="message">Message</label>
+                    <label for="message">Message <span class="hint">(at least 10 characters)</span></label>
                     <textarea
                       id="message"
                       [(ngModel)]="formData.message"
@@ -93,10 +93,12 @@ import { FooterComponent } from '../../components/footer/footer.component';
                     ></textarea>
                   </div>
 
+                  @if (missing()) { <p class="form-error" role="alert">{{ missing() }}</p> }
+
                   <button
                     type="submit"
                     class="button"
-                    [disabled]="isSubmitting() || contactForm.invalid"
+                    [disabled]="isSubmitting()"
                   >
                     <span>{{ isSubmitting() ? 'Sending…' : 'Send message' }}</span>
                   </button>
@@ -126,6 +128,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
     .success-message h2 { font-size: 3rem; }
     .form-group { display: grid; gap: .35rem; width: 100%; }
     label { font-weight: 700; }
+    .hint { font-weight: 400; }
     .form-group input, .form-group select, .form-group textarea { width: 100%; padding: .7rem .8rem .6rem; background: var(--white); border: var(--rule); border-radius: 0; }
     .form-group textarea { resize: vertical; }
     .form-group :is(input, select, textarea):focus { outline: 3px solid var(--sky); outline-offset: 0; }
@@ -149,6 +152,8 @@ export class ContactComponent {
   readonly isSubmitting = signal<boolean>(false);
   readonly isSubmitted = signal<boolean>(false);
 
+  /** What the visitor still has to fill in, shown next to the button. */
+  readonly missing = signal('');
   readonly submissionError = signal('');
   website = '';
 
@@ -157,10 +162,14 @@ export class ContactComponent {
     const name = this.formData.name.trim();
     const email = this.formData.email.trim();
     const message = this.formData.message.trim();
-    if (!name || name.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || message.length < 10 || message.length > 6000) {
-      this.submissionError.set('Please enter your name, a valid email, and a message of 10–6,000 characters.');
-      return;
-    }
+    const problem =
+      !name || name.length > 100 ? 'Enter your name.'
+      : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 ? 'Enter an email address like name@example.com.'
+      : message.length < 10 ? 'Write a message of at least 10 characters.'
+      : message.length > 6000 ? 'Shorten your message to 6,000 characters or fewer.'
+      : '';
+    this.missing.set(problem);
+    if (problem) return;
     this.isSubmitting.set(true);
     this.submissionError.set('');
     try {
@@ -205,6 +214,7 @@ export class ContactComponent {
     };
     this.isSubmitted.set(false);
     this.submissionError.set('');
+    this.missing.set('');
     this.website = '';
   }
 }
