@@ -33,6 +33,14 @@ describe('Contact delivery', () => {
     expect(request.mock.calls[0][0]).toBe('https://formsubmit.co/ajax/utkarshdwivedi.182@gmail.com');
   });
 
+  it('says what is missing when the message is too short', async () => {
+    const request = vi.fn(); vi.stubGlobal('fetch', request);
+    component.formData.message = 'test';
+    await component.submitMessage();
+    expect(component.missing()).toContain('at least 10 characters');
+    expect(request).not.toHaveBeenCalled();
+  });
+
   it('does not submit invalid email or honeypot entries', async () => {
     const request = vi.fn(); vi.stubGlobal('fetch', request);
     component.formData.email = 'invalid';

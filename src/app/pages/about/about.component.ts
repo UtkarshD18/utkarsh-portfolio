@@ -17,7 +17,7 @@ import { ActivityStatsComponent } from '../../components/activity-stats/activity
           <h1>I like the parts below the framework</h1>
           <div class="intro-text">
             <p>
-              I’m a Zoho developer at Dotsquares in Jaipur, where I contribute to projects in areas such as tax and e-commerce. Before that I studied computer science at JECRC University and interned at Healthyonegram.
+              I’m a Zoho developer at Dotsquares in Jaipur. I automate business processes on the Zoho platform for clients in tax and e‑commerce services. Before that I studied computer science at JECRC University and interned at Healthyonegram.
             </p>
             <p>
               Most of my own projects sit behind the interface: routing between AI agents, document search in PostgreSQL, job queues, and the APIs that hold them together.
@@ -32,19 +32,24 @@ import { ActivityStatsComponent } from '../../components/activity-stats/activity
         <section class="block">
           <h2>Experience</h2>
           <dl>
-            <div><dt>Sep 2026–now</dt><dd><strong>Zoho developer, Dotsquares, Jaipur</strong><br>I work with Zoho One, CRM, Creator, Desk, Bookings, Analytics and Flow, and contribute to several projects in areas such as tax and e-commerce.</dd></div>
+            <div><dt>Sep 2026–now</dt><dd><strong>Zoho developer, Dotsquares, Jaipur</strong><br>I contribute to business process automation projects for tax and e‑commerce service companies, across Zoho One, CRM, Creator, Desk, Bookings, Analytics and Flow.</dd></div>
             <div><dt>Jan–Jun 2026</dt><dd><strong>IT intern, Healthyonegram</strong><br>I worked on B1GCRM, a CRM with AI agents, and BogEcom, an online shop.</dd></div>
           </dl>
         </section>
 
         <section class="block">
-          <h2>What I use</h2>
+          <div>
+            <h2>What I use</h2>
+            <p class="note">I don’t limit myself to one field of computer science, so this list keeps growing.</p>
+          </div>
           <dl>
             <div><dt>Zoho</dt><dd>Zoho One, CRM, Creator, Desk, Bookings, Analytics, Flow</dd></div>
             <div><dt>Languages</dt><dd>Python, Java, C++, TypeScript, JavaScript, SQL</dd></div>
             <div><dt>AI</dt><dd>LangGraph, LangChain, retrieval with pgvector, agent routing and fallbacks</dd></div>
             <div><dt>Backend</dt><dd>Node.js, Express, REST APIs, Socket.io, Unix domain sockets, JWT and role-based access</dd></div>
             <div><dt>Data and delivery</dt><dd>PostgreSQL, MongoDB, SQLite, Git, GitHub Actions</dd></div>
+            <div><dt>Systems</dt><dd>Linux, Fedora</dd></div>
+            <div><dt>Exploring</dt><dd>Cybersecurity, blockchain, AI and machine learning, automation with Zoho</dd></div>
           </dl>
         </section>
 
@@ -65,6 +70,14 @@ import { ActivityStatsComponent } from '../../components/activity-stats/activity
           </dl>
         </section>
 
+        <section class="block">
+          <h2>Table tennis</h2>
+          <dl>
+            <div><dt>Nationals</dt><dd><strong>Represented Rajasthan twice, in consecutive years</strong><br>National table tennis championships, in the U14 and U17 categories</dd></div>
+            <div><dt>State</dt><dd><strong>Captain, Udaipur U17 team</strong><br>Led the team to the state championship title</dd></div>
+          </dl>
+        </section>
+
         <app-activity-stats></app-activity-stats>
       </main>
 
@@ -80,6 +93,7 @@ import { ActivityStatsComponent } from '../../components/activity-stats/activity
     h2 { font-size: clamp(2.4rem, 4.6vw, 4.6rem); }
     dl > div { display: grid; grid-template-columns: 11rem 1fr; gap: .2rem 2rem; padding: .95rem 0 .8rem; border-top: var(--rule); }
     dt { font-weight: 700; }
+    .note { margin-top: 1.2rem; max-width: 24rem; }
     .id { overflow-wrap: anywhere; }
     @media (max-width: 899px) {
       .block { grid-template-columns: 1fr; }
