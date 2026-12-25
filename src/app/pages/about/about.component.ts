@@ -17,7 +17,7 @@ import { ActivityStatsComponent } from '../../components/activity-stats/activity
           <h1>I like the parts below the framework</h1>
           <div class="intro-text">
             <p>
-              I’m a Zoho developer at Dotsquares in Jaipur. I automate business processes on the Zoho platform for any industry, from sales and support to bookings and reporting. Before that I studied computer science at JECRC University and interned at Healthyonegram.
+              I’m a Zoho developer at Dotsquares in Jaipur. I automate business processes on the Zoho platform for any industry, including tax, e‑commerce, real estate, etc. Before that I studied computer science at JECRC University and interned at Healthyonegram.
             </p>
             <p>
               Most of my own projects sit behind the interface: routing between AI agents, document search in PostgreSQL, job queues, and the APIs that hold them together.
@@ -32,7 +32,7 @@ import { ActivityStatsComponent } from '../../components/activity-stats/activity
         <section class="block">
           <h2>Experience</h2>
           <dl>
-            <div><dt>Sep 2026–now</dt><dd><strong>Zoho developer, Dotsquares, Jaipur</strong><br>I automate business processes with Zoho One, CRM, Creator, Desk, Bookings, Analytics and Flow. My projects so far include tax and e‑commerce.</dd></div>
+            <div><dt>Sep 2026–now</dt><dd><strong>Zoho developer, Dotsquares, Jaipur</strong><br>I automate business processes with Zoho One, CRM, Creator, Desk, Bookings, Analytics and Flow. My projects so far include tax, e‑commerce, real estate, etc.</dd></div>
             <div><dt>Jan–Jun 2026</dt><dd><strong>IT intern, Healthyonegram</strong><br>I worked on B1GCRM, a CRM with AI agents, and BogEcom, an online shop.</dd></div>
           </dl>
         </section>
