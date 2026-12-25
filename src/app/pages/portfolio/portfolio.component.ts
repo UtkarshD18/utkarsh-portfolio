@@ -24,7 +24,7 @@ interface Chapter {
       <app-navigation></app-navigation>
 
       <main>
-        <section class="chapter hero" data-scene="hawaMahal">
+        <section class="chapter hero" data-scene="lakePalace">
           <div class="pin">
             <div class="copy">
               <h1>Utkarsh Dwivedi</h1>
@@ -34,7 +34,7 @@ interface Chapter {
                 <a href="/assets/Utkarsh_Dwivedi_Resume.pdf" target="_blank">Resume (PDF)</a>
                 <a href="https://github.com/UtkarshD18" target="_blank" rel="noopener">GitHub</a>
               </div>
-              <p class="aside">This is Hawa Mahal in Jaipur, the city where I studied. Scroll, and its blocks become my projects.</p>
+              <p class="aside">This is the Lake Palace in Udaipur, the city where I went to school. Scroll, and its blocks become my projects.</p>
             </div>
           </div>
         </section>

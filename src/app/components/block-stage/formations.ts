@@ -7,7 +7,6 @@ export const BLOCK_COUNT = 166;
 
 const INK = '#17224f';
 const RED = '#d8343b';
-const SANDSTONE = '#e0565f';
 const WHITE = '#ffffff';
 const YELLOW = '#f7c12c';
 const BLUE = '#2f6fc4';
@@ -57,48 +56,83 @@ const mix = (a: number, b: number, k: number) => a + (b - a) * k;
 /** Repeatable per-block randomness, so a scene always looks the same. */
 export const rand = (i: number, salt = 0) => mod1(Math.sin(i * 127.1 + salt * 311.7) * 43758.5453);
 
-// Hawa Mahal, Jaipur: a stepped facade of small projecting windows.
-const TIERS = [9, 9, 7, 5, 3];
-const BAYS = TIERS.flatMap((width, row) =>
-  Array.from({ length: width }, (_, c) => ({ x: (c - (width - 1) / 2) * 0.94, y: row * 1.14 - 2.9, bump: c % 2 ? 0.28 : 0 })));
-const FINIALS = TIERS.flatMap((width, row) => {
-  const above = TIERS[row + 1] ?? 0;
-  return Array.from({ length: width }, (_, c) => c)
-    .filter((c) => Math.abs(c - (width - 1) / 2) > (above - 1) / 2 + 0.01)
-    .map((c) => ({ x: (c - (width - 1) / 2) * 0.94, y: row * 1.14 - 2.14 }));
-});
+// Lake Palace, Udaipur: white marble storeys that stand in Lake Pichola.
+interface Part { at: [number, number, number]; size: [number, number, number]; color: string; }
+const MARBLE = '#fbf8f4';
+const SHADE = '#e6e1ea';
+const LAKE = '#2f7fb8';
+const RIPPLE = '#7db9dd';
+const PALM = '#2f8f5b';
 
-const hawaMahal: Scene = {
+const PALACE: Part[] = (() => {
+  const parts: Part[] = [];
+  const add = (x: number, y: number, z: number, w: number, h: number, d: number, color: string) =>
+    parts.push({ at: [x, y, z], size: [w, h, d], color });
+
+  /** One storey: a row of bays, each with a pointed arch, under a cornice. */
+  const storey = (bays: number, pitch: number, base: number, height: number, depth: number) => {
+    for (let c = 0; c < bays; c++) {
+      const x = (c - (bays - 1) / 2) * pitch;
+      const front = c % 2 ? 0 : 0.14;
+      add(x, base + height / 2, front, pitch * 0.97, height, depth, c % 2 ? MARBLE : SHADE);
+      add(x, base + height * 0.36, front + depth / 2 + 0.02, pitch * 0.54, height * 0.56, 0.08, INK);
+      add(x, base + height * 0.66, front + depth / 2 + 0.02, pitch * 0.38, height * 0.1, 0.08, INK);
+    }
+    add(0, base + height + 0.07, 0.06, bays * pitch + 0.3, 0.14, depth + 0.45, WHITE);
+  };
+  /** A chhatri: four posts, a slab, a stepped dome and a brass tip. */
+  const chhatri = (x: number, y: number, z: number, k: number) => {
+    for (const [dx, dz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) add(x + dx * 0.27 * k, y + 0.24 * k, z + dz * 0.27 * k, 0.1 * k, 0.48 * k, 0.1 * k, WHITE);
+    add(x, y + 0.52 * k, z, 0.86 * k, 0.1 * k, 0.86 * k, WHITE);
+    add(x, y + 0.67 * k, z, 0.64 * k, 0.2 * k, 0.64 * k, MARBLE);
+    add(x, y + 0.85 * k, z, 0.4 * k, 0.16 * k, 0.4 * k, MARBLE);
+    add(x, y + 1.02 * k, z, 0.1 * k, 0.2 * k, 0.1 * k, YELLOW);
+  };
+  const palm = (x: number, z: number) => {
+    add(x, -1.45, z, 0.13, 1.7, 0.13, PEANUT);
+    for (const [dx, dz] of [[-0.3, 0], [0.3, 0], [0, 0.3], [0, 0]]) add(x + dx, -0.6 + (dx || dz ? 0 : 0.14), z + dz, dx ? 0.5 : 0.26, 0.14, dz ? 0.5 : 0.26, PALM);
+  };
+
+  add(0, -2.95, 0.4, 9.1, 0.3, 4, LAKE);
+  add(0, -2.52, 0, 8.5, 0.6, 2.3, SHADE);
+  storey(11, 0.74, -2.22, 1.3, 1.7);
+  storey(7, 0.72, -0.78, 1.15, 1.3);
+  storey(3, 0.74, 0.51, 0.95, 1);
+  for (const side of [-1, 1]) { chhatri(side * 3.45, -0.78, 0.2, 1.1); chhatri(side * 1.75, 0.51, 0.15, 1); palm(side * 4.2, 1); }
+  chhatri(0, 1.6, 0.1, 1.35);
+  return parts;
+})();
+
+const lakePalace: Scene = {
   ground: '#f9b9c6',
-  tilt: [0.06, -0.42],
-  place(b, i, _t, time) {
+  tilt: [0.17, -0.4],
+  place(b, i, t, time) {
     b.turn(0, 0, 0);
-    if (i < 99) {
-      const bay = BAYS[Math.floor(i / 3)];
-      const z = bay.bump;
-      if (i % 3 === 0) b.at(bay.x, bay.y, z).size(0.88, 1.04, 0.9).paint(SANDSTONE);
-      else if (i % 3 === 1) b.at(bay.x, bay.y - 0.06, z + 0.44).size(0.4, 0.58, 0.12).paint(INK);
-      else b.at(bay.x, bay.y + 0.5, z + 0.06).size(0.94, 0.13, 1.02).paint(WHITE);
+    const part = PALACE[i];
+    if (part) { b.at(...part.at).size(...part.size).paint(part.color); return; }
+    const n = i - PALACE.length;
+    if (n < 10) {
+      // Ripples drift along the water in front of the palace.
+      const u = mod1(rand(n) + time * 0.02);
+      b.at((u - 0.5) * 7.8, -2.79, 1.35 + (n % 5) * 0.23).size(0.75, 0.03, 0.06).paint(RIPPLE).scaleBy(ease(Math.sin(u * Math.PI) * 3));
       return;
     }
-    const f = i - 99;
-    if (f < FINIALS.length * 3) {
-      // Stepped domes with a small brass tip.
-      const top = FINIALS[Math.floor(f / 3)];
-      if (f % 3 === 0) b.at(top.x, top.y + 0.04, 0.1).size(0.72, 0.26, 0.72).paint(SANDSTONE);
-      else if (f % 3 === 1) b.at(top.x, top.y + 0.25, 0.1).size(0.44, 0.2, 0.44).paint(SANDSTONE);
-      else b.at(top.x, top.y + 0.41, 0.1).size(0.1, 0.16, 0.1).paint(YELLOW);
+    if (n < 15) {
+      // A canopied boat crosses the lake, helped along by the scroll.
+      const k = n - 10;
+      const x = Math.sin(time * 0.16 - 0.9 + t * 1.2) * 3.2, y = -2.62 + Math.sin(time * 1.4) * 0.03;
+      if (k === 0) b.at(x, y, 2.02).size(1.3, 0.22, 0.44).paint(RED);
+      else if (k < 3) b.at(x + (k === 1 ? -0.42 : 0.42), y + 0.32, 2.02).size(0.07, 0.44, 0.07).paint(WHITE);
+      else if (k === 3) b.at(x, y + 0.58, 2.02).size(1.08, 0.1, 0.5).paint(YELLOW);
+      else b.at(x, y + 0.24, 2.02).size(0.2, 0.28, 0.2).paint(INK);
       return;
     }
-    const rest = f - FINIALS.length * 3;
-    if (rest === 0) { b.at(0, -3.62, 0.3).size(9.4, 0.4, 2).paint(WHITE); return; }
-    if (rest === 1) { b.at(0, -2.98, 0.52).size(0.62, 0.86, 0.2).paint(YELLOW); return; }
-    if (rest < 14) {
-      // Pigeons circling the roof.
-      const a = time * (0.25 + rand(rest) * 0.12) + rest * 0.85;
-      const r = 3.1 + rand(rest, 1) * 1.6;
-      b.at(Math.cos(a) * r, 2 + rand(rest, 2) * 1.7 + Math.sin(a * 2) * 0.25, Math.sin(a) * r * 0.55)
-        .size(0.3, 0.07, 0.15).turn(Math.sin(time * 7 + rest) * 0.5, -a, 0).paint(WHITE);
+    if (n < 25) {
+      // Birds circling the domes.
+      const a = time * (0.25 + rand(n) * 0.12) + n * 0.85;
+      const r = 3 + rand(n, 1) * 1.4;
+      b.at(Math.cos(a) * r, 1.7 + rand(n, 2) * 1.5 + Math.sin(a * 2) * 0.2, Math.sin(a) * r * 0.5)
+        .size(0.3, 0.07, 0.15).turn(Math.sin(time * 7 + n) * 0.5, -a, 0).paint(WHITE);
       return;
     }
     b.hide();
@@ -298,5 +332,5 @@ const envelope: Scene = {
   }
 };
 
-export const SCENES = { hawaMahal, router, shop, film, structures, sync, tickets, envelope };
+export const SCENES = { lakePalace, router, shop, film, structures, sync, tickets, envelope };
 export type SceneName = keyof typeof SCENES;
