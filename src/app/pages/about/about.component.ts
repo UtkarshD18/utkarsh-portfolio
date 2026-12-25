@@ -32,7 +32,7 @@ import { ActivityStatsComponent } from '../../components/activity-stats/activity
         <section class="block">
           <h2>Experience</h2>
           <dl>
-            <div><dt>Aug 2026–now</dt><dd><strong>Zoho developer, Dotsquares, Jaipur</strong><br>I work with Zoho One, CRM, Creator, Desk, Bookings, Analytics and Flow, and contribute to several projects in areas such as tax and e-commerce.</dd></div>
+            <div><dt>Sep 2026–now</dt><dd><strong>Zoho developer, Dotsquares, Jaipur</strong><br>I work with Zoho One, CRM, Creator, Desk, Bookings, Analytics and Flow, and contribute to several projects in areas such as tax and e-commerce.</dd></div>
             <div><dt>Jan–Jun 2026</dt><dd><strong>IT intern, Healthyonegram</strong><br>I worked on B1GCRM, a CRM with AI agents, and BogEcom, an online shop.</dd></div>
           </dl>
         </section>
