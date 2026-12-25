@@ -168,7 +168,7 @@ import { CharacterConfigService } from '../../core/services/character-config.ser
       position: relative;
       background: radial-gradient(circle at 50% 50%, #1a1612 0%, #0c0b0a 70%, #050506 100%);
       overflow: hidden;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-family: var(--font-sans);
     }
     .hud-overlay {
       position: absolute;

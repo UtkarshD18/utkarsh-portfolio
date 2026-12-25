@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { NavigationComponent } from '../../components/navigation/navigation.component';
 import { FooterComponent } from '../../components/footer/footer.component';
@@ -8,365 +7,74 @@ import { ActivityStatsComponent } from '../../components/activity-stats/activity
 @Component({
   selector: 'app-about',
   standalone: true,
-  imports: [CommonModule, RouterModule, NavigationComponent, FooterComponent, ActivityStatsComponent],
+  imports: [RouterModule, NavigationComponent, FooterComponent, ActivityStatsComponent],
   template: `
     <div class="page-viewport">
       <app-navigation></app-navigation>
 
-      <main class="about-stage">
-        <div class="content-container">
-          <!-- Header -->
-          <div class="page-header">
-            <span class="page-kicker">[ 01 · BACKGROUND &amp; ENGINEERING STORY ]</span>
-            <h1 class="page-title">About Me</h1>
-            <p class="page-subtitle">
-              Software engineer interested in backend architecture, AI tooling &amp; systems internals.
+      <main>
+        <header class="intro">
+          <h1>I like the parts below the framework</h1>
+          <div class="intro-text">
+            <p>
+              I studied computer science at JECRC University in Jaipur and finished in 2026. That year I also spent six months as an IT intern at Healthyonegram, working on B1GCRM and BogEcom.
             </p>
-          </div>
-
-          <!-- Narrative Grid -->
-          <div class="narrative-grid">
-            <div class="narrative-card liquid-glass">
-              <span class="card-badge">ENGINEERING PERSPECTIVE</span>
-              <h3>Going Deeper Than the Framework</h3>
-              <p>
-                My experience includes multi-agent AI systems, full-stack web applications, and Python systems projects. During my IT internship at Healthyonegram, I worked on B1GCRM and BogEcom.
-              </p>
-              <p>
-                My resume documents StateGraph-based routing with LangGraph and LangChain, PostgreSQL pgvector retrieval, and backend engineering with Python, Node.js, and REST APIs.
-              </p>
-              <div class="resume-cta-row">
-                <a href="/assets/Utkarsh_Dwivedi_Resume.pdf" target="_blank" class="primary-btn">
-                  <span>Download Official Resume (PDF) 📄</span>
-                </a>
-                <a href="https://github.com/UtkarshD18" target="_blank" class="secondary-btn liquid-glass">
-                  <span>GitHub Profile ↗</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="narrative-card liquid-glass">
-              <span class="card-badge">EDUCATION &amp; FOUNDATIONS</span>
-              <h3>Academic Background</h3>
-              <div class="edu-item">
-                <div class="edu-header">
-                  <span class="edu-title">JECRC University, Jaipur</span>
-                  <span class="edu-date">2022 — 2026</span>
-                </div>
-                <span class="edu-degree">B.Tech in Computer Science &amp; Engineering · CGPA: 7.3</span>
-              </div>
-
-              <div class="edu-item">
-                <div class="edu-header">
-                  <span class="edu-title">Central Public Sr. Sec. School, Udaipur</span>
-                  <span class="edu-date">2022</span>
-                </div>
-                <span class="edu-degree">Class XII (Science Stream) · 82%</span>
-              </div>
-
-              <div class="edu-item">
-                <div class="edu-header">
-                  <span class="edu-title">Central Public Sr. Sec. School, Udaipur</span>
-                  <span class="edu-date">2020</span>
-                </div>
-                <span class="edu-degree">Class X · 87%</span>
-              </div>
-
-              <div class="certs-box">
-                <span class="cert-title">CERTIFICATES LISTED IN MY RESUME:</span>
-                <p>• <b>Leadership and Team Effectiveness</b> — NPTEL, Jan–Apr 2025 (ID: NPTEL25MG38S114740245)</p>
-                <p>• <b>IBM Python 101 for Data Science</b> — Jul 2025 (ID: f789e8af3738466393e53ab329fd8373)</p>
-              </div>
+            <p>
+              Most of what I build sits behind the interface: routing between AI agents, document search in PostgreSQL, job queues, and the APIs that hold them together.
+            </p>
+            <div class="link-row">
+              <a href="/assets/Utkarsh_Dwivedi_Resume.pdf" target="_blank" class="button">Resume (PDF)</a>
+              <a href="https://github.com/UtkarshD18" target="_blank" rel="noopener">GitHub</a>
             </div>
           </div>
+        </header>
 
-          <!-- Honest Technologies Grid -->
-          <section class="skills-wrapper">
-            <div class="section-top">
-              <span class="section-tag">[ 02 · TECHNICAL STACK ]</span>
-              <h2 class="section-title">Technologies &amp; Tools I Use</h2>
-              <p class="section-desc">
-                Technologies documented in my resume.
-              </p>
-            </div>
+        <section class="block">
+          <h2>What I use</h2>
+          <dl>
+            <div><dt>Languages</dt><dd>Python, Java, C++, TypeScript, JavaScript, SQL</dd></div>
+            <div><dt>AI</dt><dd>LangGraph, LangChain, retrieval with pgvector, agent routing and fallbacks</dd></div>
+            <div><dt>Backend</dt><dd>Node.js, Express, REST APIs, Socket.io, Unix domain sockets, JWT and role-based access</dd></div>
+            <div><dt>Data and delivery</dt><dd>PostgreSQL, MongoDB, SQLite, Git, GitHub Actions</dd></div>
+          </dl>
+        </section>
 
-            <div class="skills-grid">
-              <div class="skill-box liquid-glass">
-                <h4>💻 Programming Languages</h4>
-                <div class="skill-tags">
-                  <span class="tag">Python</span>
-                  <span class="tag">Java</span>
-                  <span class="tag">C++</span>
-                  <span class="tag">TypeScript</span>
-                  <span class="tag">JavaScript (ES6+)</span>
-                  <span class="tag">SQL</span>
-                </div>
-              </div>
+        <section class="block">
+          <h2>Education</h2>
+          <dl>
+            <div><dt>2022–2026</dt><dd><strong>JECRC University, Jaipur</strong><br>B.Tech in Computer Science and Engineering, CGPA 7.3</dd></div>
+            <div><dt>2022</dt><dd><strong>Central Public Sr. Sec. School, Udaipur</strong><br>Class XII, Science, 82%</dd></div>
+            <div><dt>2020</dt><dd><strong>Central Public Sr. Sec. School, Udaipur</strong><br>Class X, 87%</dd></div>
+          </dl>
+        </section>
 
-              <div class="skill-box liquid-glass">
-                <h4>🤖 AI &amp; LLM Orchestration</h4>
-                <div class="skill-tags">
-                  <span class="tag">LangGraph</span>
-                  <span class="tag">LangChain</span>
-                  <span class="tag">StateGraph Routing</span>
-                  <span class="tag">PostgreSQL (pgvector)</span>
-                  <span class="tag">Semantic RAG Search</span>
-                  <span class="tag">Fallback Bridges</span>
-                </div>
-              </div>
+        <section class="block">
+          <h2>Certificates</h2>
+          <dl>
+            <div><dt>Jul 2025</dt><dd><strong>IBM Python 101 for Data Science</strong><br><span class="id">ID f789e8af3738466393e53ab329fd8373</span></dd></div>
+            <div><dt>Jan–Apr 2025</dt><dd><strong>Leadership and Team Effectiveness, NPTEL</strong><br><span class="id">ID NPTEL25MG38S114740245</span></dd></div>
+          </dl>
+        </section>
 
-              <div class="skill-box liquid-glass">
-                <h4>⚙️ Backend &amp; Systems</h4>
-                <div class="skill-tags">
-                  <span class="tag">Node.js</span>
-                  <span class="tag">Express.js</span>
-                  <span class="tag">REST APIs</span>
-                  <span class="tag">Unix Domain Sockets</span>
-                  <span class="tag">Thread Isolation</span>
-                  <span class="tag">JWT &amp; RBAC Auth</span>
-                  <span class="tag">Socket.io</span>
-                </div>
-              </div>
-
-              <div class="skill-box liquid-glass">
-                <h4>🗄️ Databases &amp; Infrastructure</h4>
-                <div class="skill-tags">
-                  <span class="tag">PostgreSQL</span>
-                  <span class="tag">MongoDB</span>
-                  <span class="tag">SQLite (FIFO Queue)</span>
-                  <span class="tag">Git &amp; GitHub</span>
-                  <span class="tag">GitHub Actions CI/CD</span>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- Live GitHub Activity -->
-          <app-activity-stats></app-activity-stats>
-        </div>
+        <app-activity-stats></app-activity-stats>
       </main>
 
       <app-footer></app-footer>
     </div>
   `,
   styles: [`
-    .page-viewport {
-      min-height: 100vh;
-      background: transparent;
-      color: var(--text-primary);
-    }
-    .about-stage {
-      padding: 5rem 0 10rem;
-    }
-    .content-container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 2rem;
-    }
-    .page-header {
-      margin-bottom: 4rem;
-    }
-    .page-kicker {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(0.65rem, 2.5vw, 0.75rem);
-      color: var(--text-primary);
-      letter-spacing: 0.12em;
-      margin-bottom: 0.6rem;
-      display: inline-block;
-      white-space: nowrap;
-    }
-    .page-title {
-      font-size: 3.6rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--text-primary);
-      margin-bottom: 0.8rem;
-    }
-    .page-subtitle {
-      font-size: 1.15rem;
-      color: var(--text-secondary);
-      max-width: 780px;
-      line-height: 1.7;
-    }
-
-    /* Narrative Grid */
-    .narrative-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 2rem;
-      margin-bottom: 5rem;
-    }
-    .narrative-card {
-      padding: 2.8rem;
-      border-radius: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 1.4rem;
-    }
-    .card-badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--text-primary);
-      letter-spacing: 0.12em;
-    }
-    .narrative-card h3 {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-    .narrative-card p {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      line-height: 1.75;
-    }
-    .resume-cta-row {
-      display: flex;
-      gap: 1rem;
-      margin-top: 1rem;
-      flex-wrap: wrap;
-    }
-    .primary-btn {
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      padding: 0.75rem 1.4rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-    .primary-btn:hover {
-      background: var(--bg-surface);
-      transform: translateY(-2px);
-    }
-    .secondary-btn {
-      padding: 0.75rem 1.4rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-    .secondary-btn:hover {
-      transform: translateY(-2px);
-    }
-
-    /* Education Items */
-    .edu-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid rgba(24, 62, 51, 0.05);
-    }
-    .edu-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .edu-title {
-      font-weight: 700;
-      color: var(--text-primary);
-      font-size: 0.95rem;
-    }
-    .edu-date {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--text-primary);
-    }
-    .edu-degree {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-    }
-    .certs-box {
-      margin-top: 0.6rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-    .cert-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--text-primary);
-      letter-spacing: 0.1em;
-    }
-    .certs-box p {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    /* Skills Grid */
-    .skills-wrapper {
-      margin-bottom: 5rem;
-    }
-    .section-top {
-      margin-bottom: 2.5rem;
-    }
-    .section-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(0.65rem, 2.5vw, 0.75rem);
-      color: var(--text-primary);
-      letter-spacing: 0.12em;
-      margin-bottom: 0.6rem;
-      display: inline-block;
-      white-space: nowrap;
-    }
-    .section-title {
-      font-size: 2.2rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      margin-bottom: 0.6rem;
-    }
-    .section-desc {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-    }
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.8rem;
-    }
-    .skill-box {
-      padding: 2.2rem;
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-    }
-    .skill-box h4 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-    .tag {
-      background: rgba(24, 62, 51, 0.04);
-      border: 1px solid rgba(24, 62, 51, 0.08);
-      padding: 0.35rem 0.8rem;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--text-primary);
-    }
-
-    @media (max-width: 1024px) {
-      .narrative-grid { grid-template-columns: 1fr; }
-      .skills-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 768px) {
-      .page-title { font-size: 2.4rem; }
-      .about-stage { padding: 3.5rem 0 6rem; }
-      .content-container { padding: 0 1.2rem; }
-      .narrative-card, .skill-box { padding: 1.6rem 1.2rem; }
-      .resume-cta-row { flex-direction: column; }
-      .primary-btn, .secondary-btn { text-align: center; width: 100%; box-sizing: border-box; }
+    .page-viewport { --ground: var(--sky); }
+    .intro { background: var(--ground); padding: clamp(3rem, 8vw, 8rem) var(--gutter) clamp(3rem, 6vw, 6rem); }
+    h1 { font-size: clamp(3.2rem, 9.6vw, 10.5rem); line-height: .84; max-width: 11ch; margin-bottom: clamp(2rem, 4vw, 4rem); }
+    .intro-text { margin-left: auto; width: min(100%, 38rem); display: grid; gap: 1.2rem; font-size: 1.35rem; line-height: 1.42; }
+    .block { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem 3rem; padding: clamp(3rem, 6vw, 6rem) var(--gutter) 0; }
+    h2 { font-size: clamp(2.4rem, 4.6vw, 4.6rem); }
+    dl > div { display: grid; grid-template-columns: 11rem 1fr; gap: .2rem 2rem; padding: .95rem 0 .8rem; border-top: var(--rule); }
+    dt { font-weight: 700; }
+    .id { overflow-wrap: anywhere; }
+    @media (max-width: 899px) {
+      .block { grid-template-columns: 1fr; }
+      dl > div { grid-template-columns: 1fr; }
     }
   `]
 })
