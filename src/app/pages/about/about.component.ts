@@ -17,10 +17,10 @@ import { ActivityStatsComponent } from '../../components/activity-stats/activity
           <h1>I like the parts below the framework</h1>
           <div class="intro-text">
             <p>
-              I studied computer science at JECRC University in Jaipur and finished in 2026. That year I also spent six months as an IT intern at Healthyonegram, working on B1GCRM and BogEcom.
+              I’m a Zoho developer at Dotsquares in Jaipur, where I contribute to projects in areas such as tax and e-commerce. Before that I studied computer science at JECRC University and interned at Healthyonegram.
             </p>
             <p>
-              Most of what I build sits behind the interface: routing between AI agents, document search in PostgreSQL, job queues, and the APIs that hold them together.
+              Most of my own projects sit behind the interface: routing between AI agents, document search in PostgreSQL, job queues, and the APIs that hold them together.
             </p>
             <div class="link-row">
               <a href="/assets/Utkarsh_Dwivedi_Resume.pdf" target="_blank" class="button">Resume (PDF)</a>
@@ -30,8 +30,17 @@ import { ActivityStatsComponent } from '../../components/activity-stats/activity
         </header>
 
         <section class="block">
+          <h2>Experience</h2>
+          <dl>
+            <div><dt>Aug 2026–now</dt><dd><strong>Zoho developer, Dotsquares, Jaipur</strong><br>I work with Zoho One, CRM, Creator, Desk, Bookings, Analytics and Flow, and contribute to several projects in areas such as tax and e-commerce.</dd></div>
+            <div><dt>Jan–Jun 2026</dt><dd><strong>IT intern, Healthyonegram</strong><br>I worked on B1GCRM, a CRM with AI agents, and BogEcom, an online shop.</dd></div>
+          </dl>
+        </section>
+
+        <section class="block">
           <h2>What I use</h2>
           <dl>
+            <div><dt>Zoho</dt><dd>Zoho One, CRM, Creator, Desk, Bookings, Analytics, Flow</dd></div>
             <div><dt>Languages</dt><dd>Python, Java, C++, TypeScript, JavaScript, SQL</dd></div>
             <div><dt>AI</dt><dd>LangGraph, LangChain, retrieval with pgvector, agent routing and fallbacks</dd></div>
             <div><dt>Backend</dt><dd>Node.js, Express, REST APIs, Socket.io, Unix domain sockets, JWT and role-based access</dd></div>

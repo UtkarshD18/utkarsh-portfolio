@@ -17,7 +17,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
           <div class="contact-grid">
             <div class="contact-info">
               <h1>Write to me</h1>
-              <p>I’m looking for full-time work in backend, AI or web engineering. If you have a role, a project or a question, use the form or email me.</p>
+              <p>If you have a project, a role or a question, use the form or email me. I work with Zoho, web apps, backend services and AI systems.</p>
               <dl>
                 <div><dt>Email</dt><dd><a href="mailto:utkarshdwivedi.182@gmail.com">utkarshdwivedi.182&#64;gmail.com</a></dd></div>
                 <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/utkarsh-dwivedi-01489524b/" target="_blank" rel="noopener">utkarsh-dwivedi-01489524b</a></dd></div>
@@ -72,9 +72,10 @@ import { FooterComponent } from '../../components/footer/footer.component';
                   <div class="form-group">
                     <label for="projectType">What is it about?</label>
                     <select id="projectType" [(ngModel)]="formData.projectType" name="projectType">
+                      <option value="project">A project</option>
+                      <option value="zoho">Zoho work</option>
                       <option value="fulltime">A full-time role</option>
                       <option value="internship">An internship</option>
-                      <option value="project">A project</option>
                       <option value="general">Something else</option>
                     </select>
                   </div>
@@ -132,13 +133,16 @@ import { FooterComponent } from '../../components/footer/footer.component';
     .honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
     @media (max-width: 899px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 480px) {
+      .contact-info dl > div { grid-template-columns: 1fr; }
+    }
   `]
 })
 export class ContactComponent {
   formData = {
     name: '',
     email: '',
-    projectType: 'fulltime',
+    projectType: 'project',
     message: ''
   };
 
@@ -171,7 +175,7 @@ export class ContactComponent {
       const result = await response.json();
       const serviceMessage = String(result.message ?? '');
       if (/activat|confirm.*email/i.test(serviceMessage)) {
-        this.submissionError.set('Check your inbox for the FormSubmit activation link to enable email delivery. After activating, try sending your message again.');
+        this.submissionError.set('This form is waiting for activation, so your message was not sent. Please email me directly with the link below.');
         return;
       }
       if (!response.ok || !(result.success === true || result.success === 'true')) {
@@ -196,7 +200,7 @@ export class ContactComponent {
     this.formData = {
       name: '',
       email: '',
-      projectType: 'fulltime',
+      projectType: 'project',
       message: ''
     };
     this.isSubmitted.set(false);

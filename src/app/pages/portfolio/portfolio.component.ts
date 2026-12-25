@@ -28,7 +28,7 @@ interface Chapter {
           <div class="pin">
             <div class="copy">
               <h1>Utkarsh Dwivedi</h1>
-              <p class="lead">I’m a software engineer. I build AI agent systems, backend services and web apps.</p>
+              <p class="lead">I’m a Zoho developer at Dotsquares in Jaipur. I also build AI agent systems, backend services and web apps.</p>
               <div class="link-row">
                 <a routerLink="/work" class="button">See my work</a>
                 <a href="/assets/Utkarsh_Dwivedi_Resume.pdf" target="_blank">Resume (PDF)</a>
@@ -57,6 +57,14 @@ interface Chapter {
             <h2 id="background-title">Where I’ve worked, and what I work with</h2>
             <dl>
               <div>
+                <dt>Now</dt>
+                <dd>Zoho developer at Dotsquares, Jaipur, since August 2026. I contribute to client projects in areas such as tax and e-commerce.</dd>
+              </div>
+              <div>
+                <dt>Zoho</dt>
+                <dd>Zoho One, CRM, Creator, Desk, Bookings, Analytics and Flow.</dd>
+              </div>
+              <div>
                 <dt>Internship</dt>
                 <dd>IT intern at Healthyonegram, January to June 2026. I worked on B1GCRM and BogEcom there.</dd>
               </div>
@@ -81,7 +89,7 @@ interface Chapter {
           <div class="pin">
             <div class="copy">
               <h2>Write to me</h2>
-              <p>I’m looking for software engineering roles, and I’m happy to talk about project work too.</p>
+              <p>Tell me about your project, whether it needs Zoho, a web app or an AI system. You can write about a role too.</p>
               <div class="link-row">
                 <a routerLink="/contact" class="button">Send a message</a>
                 <a href="https://www.linkedin.com/in/utkarsh-dwivedi-01489524b/" target="_blank" rel="noopener">LinkedIn</a>
