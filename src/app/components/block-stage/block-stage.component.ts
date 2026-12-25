@@ -1,6 +1,6 @@
 import { Component, ElementRef, OnDestroy, afterNextRender, inject, viewChild } from '@angular/core';
 import type { InstancedMesh, WebGLRenderer } from 'three';
-import { BLOCK_COUNT, Block, SCENES, Scene, SceneName, ease, rand } from './formations';
+import { BLOCK_COUNT, Block, CAMERA, SCENES, Scene, SceneName, ease, layout, rand } from './formations';
 
 interface Stop { el: HTMLElement; scene: Scene; }
 
@@ -62,8 +62,8 @@ export class BlockStageComponent implements OnDestroy {
     }
     const renderer = this.renderer;
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(30, 1, 1, 60);
-    camera.position.z = 22;
+    const camera = new THREE.PerspectiveCamera(CAMERA.fov, 1, 1, 60);
+    camera.position.z = CAMERA.z;
     const model = new THREE.Group();
     scene.add(model);
 
@@ -107,11 +107,9 @@ export class BlockStageComponent implements OnDestroy {
       renderer?.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      const viewH = 2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z;
-      const viewW = viewH * camera.aspect;
-      // Wide screens: right half, beside the text. Narrow screens: top half, above it.
-      if (w >= 900) { model.position.set(viewW * 0.235, -0.3, 0); model.scale.setScalar(Math.min(1, (viewW * 0.48) / 9.6)); }
-      else { model.position.set(0, viewH * (h < 720 ? 0.235 : 0.205), 0); model.scale.setScalar(Math.min(h < 720 ? 0.4 : 0.6, (viewW * 0.9) / 9.6)); }
+      const place = layout(w, h);
+      model.position.set(place.x, place.y, 0);
+      model.scale.setScalar(place.scale);
       // Keep the shadow wall close behind the model, and the light centred on it.
       wall.position.z = -3.4 * model.scale.x;
       sun.target.position.copy(model.position);

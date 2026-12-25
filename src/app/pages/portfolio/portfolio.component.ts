@@ -123,16 +123,27 @@ interface Chapter {
     dt { font-size: 1.6rem; font-weight: 750; line-height: 1.2; margin-bottom: .3rem; }
     dd { max-width: 34rem; }
 
-    @media (max-width: 899px) {
+    @media (max-width: 599px), (max-width: 899px) and (orientation: portrait) {
       .pin { align-items: flex-end; padding-top: 4rem; padding-bottom: 1.8rem; }
       .copy { width: 100%; max-width: 34rem; gap: .85rem; }
       h1 { font-size: clamp(3.6rem, 20vw, 8rem); }
       dl { grid-template-columns: 1fr; gap: 1.8rem; }
       .aside { font-size: 1rem; }
     }
-    @media (max-width: 899px) and (max-height: 720px) {
+    @media (max-width: 899px) and (max-height: 720px) and (orientation: portrait) {
       .hero .aside { display: none; }
-      h1 { font-size: 3.6rem; }
+      h1 { font-size: clamp(3.1rem, 16.5vw, 3.6rem); }
+      .copy { gap: .65rem; }
+      p { font-size: 1.0625rem; line-height: 1.32; }
+    }
+    /* Phones held sideways: text and model side by side, everything a little tighter. */
+    @media (max-height: 480px) and (orientation: landscape) {
+      .pin { padding-top: 3.6rem; padding-bottom: .8rem; }
+      .copy { gap: .6rem; }
+      h1 { font-size: clamp(3.4rem, 10vw, 5rem); }
+      h2 { font-size: 2.2rem; }
+      .chapter p { font-size: 1rem; line-height: 1.3; }
+      .hero .aside { display: none; }
     }
   `]
 })

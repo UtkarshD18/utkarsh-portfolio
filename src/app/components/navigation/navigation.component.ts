@@ -35,6 +35,10 @@ import { RouterModule } from '@angular/router';
       .navbar { font-size: 1.05rem; }
       .wide-only { display: none; }
     }
+    @media (max-width: 359px) {
+      .navbar { font-size: .95rem; gap: .6rem; padding-inline: 1rem; }
+      nav { gap: .7rem; }
+    }
   `]
 })
 export class NavigationComponent {}

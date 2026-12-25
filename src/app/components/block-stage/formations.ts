@@ -15,6 +15,19 @@ const GREEN = '#1f8a5b';
 const PINK = '#f7a9ba';
 const PEANUT = '#a8622b';
 
+export const CAMERA = { fov: 30, z: 22 };
+
+/** Where the model stands for a given screen size, in world units. */
+export function layout(w: number, h: number): { x: number; y: number; scale: number } {
+  const viewH = 2 * Math.tan((CAMERA.fov * Math.PI) / 360) * CAMERA.z;
+  const viewW = (viewH * w) / h;
+  // Wide screens: right half, beside the text. Portrait screens: top part, above it.
+  // Keep this rule in step with the media queries in the home and work pages.
+  if (w >= 900 || (w >= 600 && w > h)) return { x: viewW * 0.235, y: -0.25, scale: Math.min(0.94, (viewW * 0.47) / 10.6) };
+  const short = h < 720;
+  return { x: 0, y: viewH * (short ? 0.235 : 0.205), scale: Math.min(short ? 0.4 : 0.6, (viewW * 0.94) / 10.6) };
+}
+
 export class Block {
   x = 0; y = 0; z = 0;
   rx = 0; ry = 0; rz = 0;
@@ -84,7 +97,7 @@ const hawaMahal: Scene = {
       // Pigeons circling the roof.
       const a = time * (0.25 + rand(rest) * 0.12) + rest * 0.85;
       const r = 3.1 + rand(rest, 1) * 1.6;
-      b.at(Math.cos(a) * r, 2.2 + rand(rest, 2) * 1.9 + Math.sin(a * 2) * 0.25, Math.sin(a) * r * 0.55)
+      b.at(Math.cos(a) * r, 2 + rand(rest, 2) * 1.7 + Math.sin(a * 2) * 0.25, Math.sin(a) * r * 0.55)
         .size(0.3, 0.07, 0.15).turn(Math.sin(time * 7 + rest) * 0.5, -a, 0).paint(WHITE);
       return;
     }
@@ -181,7 +194,7 @@ const film: Scene = {
     else if (part === 1) { oz = 0.08; b.size(1.02, 1.2, 0.12).paint([YELLOW, RED, WHITE, PINK, GREEN][frame % 5]); }
     else { ox = (((part - 2) % 3) - 1) * 0.42; oy = part < 5 ? 0.84 : -0.84; oz = 0.06; b.size(0.2, 0.2, 0.08).paint(WHITE); }
     b.at(x + ox * Math.cos(rz) - oy * Math.sin(rz), cy + ox * Math.sin(rz) + oy * Math.cos(rz), cz + oz).turn(0, 0, rz);
-    b.scaleBy(ease((6.5 - Math.abs(x)) / 1.3));
+    b.scaleBy(ease((4.9 - Math.abs(x)) / 1.1));
   }
 };
 
@@ -258,7 +271,7 @@ const tickets: Scene = {
   place(b, i, t, time) {
     if (i >= 96) { b.hide(); return; }
     const ticket = Math.floor(i / 16), part = i % 16;
-    const a = (2.5 - ticket) * mix(0.1, 0.34, ease(t * 1.5 + 0.2)) + Math.sin(time * 0.7 + ticket) * 0.012;
+    const a = (2.5 - ticket) * mix(0.08, 0.23, ease(t * 1.5 + 0.2)) + Math.sin(time * 0.7 + ticket) * 0.012;
     let lx = 0, ly = 0, lz = 0;
     const color = [RED, YELLOW, WHITE, BLUE, PINK, INK][ticket];
     if (part === 0) { ly = 4.2; b.size(1.9, 3, 0.1).paint(color); }

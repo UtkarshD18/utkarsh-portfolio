@@ -94,7 +94,7 @@ interface Project {
       }
     }
 
-    @media (max-width: 899px) {
+    @media (max-width: 599px), (max-width: 899px) and (orientation: portrait) {
       .project { min-height: 0; padding: 54vh var(--gutter) 5rem; }
       .project:first-child { padding-top: 56vh; }
       .intro { padding-bottom: 2.5rem; }
