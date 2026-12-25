@@ -11,7 +11,6 @@ import { RouterModule } from '@angular/router';
       <nav aria-label="Main">
         <a routerLink="/work" routerLinkActive="active" ariaCurrentWhenActive="page">Work</a>
         <a routerLink="/about" routerLinkActive="active" ariaCurrentWhenActive="page">About</a>
-        <a routerLink="/duel" class="wide-only">Duel game</a>
         <a href="/assets/Utkarsh_Dwivedi_Resume.pdf" target="_blank" class="wide-only">Resume</a>
         <a routerLink="/contact" routerLinkActive="active" ariaCurrentWhenActive="page">Contact</a>
       </nav>

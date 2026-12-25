@@ -14,7 +14,6 @@ import { RouterModule } from '@angular/router';
           <a routerLink="/work">Work</a>
           <a routerLink="/about">About</a>
           <a routerLink="/contact">Contact</a>
-          <a routerLink="/duel">Duel game</a>
         </nav>
         <nav aria-label="Profiles">
           <a href="https://github.com/UtkarshD18" target="_blank" rel="noopener">GitHub</a>

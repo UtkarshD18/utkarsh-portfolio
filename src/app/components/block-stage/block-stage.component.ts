@@ -89,7 +89,7 @@ export class BlockStageComponent implements OnDestroy {
     Object.assign(sun.shadow.camera, { left: -15, right: 15, top: 15, bottom: -15, near: 1, far: 45 });
     sun.shadow.camera.updateProjectionMatrix();
     sun.shadow.bias = -0.0006;
-    sun.shadow.normalBias = 0.03;
+    sun.shadow.normalBias = 0.07;
     sun.shadow.radius = 5;
     scene.add(sun, sun.target);
     this.disposeScene = () => { geometry.dispose(); material.dispose(); wallGeometry.dispose(); wallMaterial.dispose(); sun.dispose(); };
