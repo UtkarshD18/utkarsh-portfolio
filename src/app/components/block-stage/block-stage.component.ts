@@ -126,12 +126,16 @@ export class BlockStageComponent implements OnDestroy {
       return c;
     };
 
+    const left: string[] = [];
     /** Whole part: current stop. Fraction: how much of the next stop has scrolled in. */
     const read = () => {
       const vh = window.innerHeight;
       let index = 0, blend = 0;
       const progress = stops.map(({ el }, i) => {
         const rect = el.getBoundingClientRect();
+        // How far this section has scrolled away (0..1), for pages that fade their text.
+        const leaving = Math.min(1, Math.max(0, 1 - rect.bottom / vh)).toFixed(2);
+        if (leaving !== left[i]) el.style.setProperty('--leaving', (left[i] = leaving));
         if (i > 0) {
           const entered = 1 - rect.top / vh;
           if (entered >= 1) { index = i; blend = 0; }

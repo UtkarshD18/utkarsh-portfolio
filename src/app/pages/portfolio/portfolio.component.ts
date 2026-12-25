@@ -125,7 +125,8 @@ interface Chapter {
 
     @media (max-width: 599px), (max-width: 899px) and (orientation: portrait) {
       .pin { align-items: flex-end; padding-top: 4rem; padding-bottom: 1.8rem; }
-      .copy { width: 100%; max-width: 34rem; gap: .85rem; }
+      /* The text leaves upwards through the model here, so it fades before they meet. */
+      .copy { width: 100%; max-width: 34rem; gap: .85rem; opacity: calc(1 - var(--leaving, 0) * 7); }
       h1 { font-size: clamp(3.6rem, 20vw, 8rem); }
       dl { grid-template-columns: 1fr; gap: 1.8rem; }
       .aside { font-size: 1rem; }
