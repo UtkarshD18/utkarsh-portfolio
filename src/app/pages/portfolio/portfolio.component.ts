@@ -34,7 +34,7 @@ interface Chapter {
                 <a href="/assets/Utkarsh_Dwivedi_Resume.pdf" target="_blank">Resume (PDF)</a>
                 <a href="https://github.com/UtkarshD18" target="_blank" rel="noopener">GitHub</a>
               </div>
-              <p class="aside">This is the Lake Palace in Udaipur, the city where I went to school. Scroll, and its blocks become my projects.</p>
+              <p class="aside">This is the Lake Palace in Udaipur, where I went to school. As captain, I led the city’s table tennis team to the state title by beating Jaipur. Then I moved to Jaipur for college. Scroll to turn the palace into my projects.</p>
             </div>
           </div>
         </section>
@@ -122,7 +122,7 @@ interface Chapter {
     p { font-size: clamp(1.1rem, 1.55vw, 1.5rem); line-height: 1.4; }
     .lead { font-weight: 550; }
     .stack { font-weight: 650; }
-    .aside { font-size: 1.0625rem; max-width: 26rem; }
+    .aside { font-size: 1.0625rem; max-width: 31rem; }
 
     .sheet { position: relative; background: var(--white); }
     .background { padding: clamp(4rem, 9vw, 9rem) var(--gutter) clamp(2rem, 5vw, 5rem); }
@@ -137,10 +137,14 @@ interface Chapter {
       .copy { width: 100%; max-width: 34rem; gap: .85rem; opacity: calc(1 - var(--leaving, 0) * 7); }
       h1 { font-size: clamp(3.6rem, 20vw, 8rem); }
       dl { grid-template-columns: 1fr; gap: 1.8rem; }
-      .aside { font-size: 1rem; }
+      .aside { font-size: 1rem; line-height: 1.32; }
+      .hero .link-row { gap: .8rem 1.1rem; font-size: 1.0625rem; }
     }
+    /* Shorter phones: the name fits on one line, which leaves room for the text below. */
+    @media (max-width: 599px) and (max-height: 820px) { h1 { font-size: clamp(3.1rem, 16.5vw, 3.6rem); } }
+    @media (max-width: 374px) { .hero .pin { padding-bottom: 1.1rem; } .hero .aside { font-size: .9375rem; line-height: 1.28; } }
+    @media (max-width: 599px) and (max-height: 620px) { .hero .aside { display: none; } }
     @media (max-width: 899px) and (max-height: 720px) and (orientation: portrait) {
-      .hero .aside { display: none; }
       h1 { font-size: clamp(3.1rem, 16.5vw, 3.6rem); }
       .copy { gap: .65rem; }
       p { font-size: 1.0625rem; line-height: 1.32; }
